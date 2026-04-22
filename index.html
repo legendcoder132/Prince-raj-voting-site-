@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prince's Voting Site</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; background: #121212; color: white; padding-top: 50px; }
+        .card { background: #1e1e1e; padding: 30px; border-radius: 15px; display: inline-block; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid #333; }
+        button { padding: 15px 30px; font-size: 20px; margin: 10px; cursor: pointer; border: none; border-radius: 8px; transition: 0.3s; font-weight: bold; }
+        .yes { background: #28a745; color: white; }
+        .no { background: #dc3545; color: white; }
+        button:hover { transform: scale(1.1); opacity: 0.9; }
+        .stats { margin-top: 20px; font-size: 18px; color: #bbb; }
+        #last-person { color: #ffcc00; font-style: italic; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Do you support this project?</h1>
+        <p>Total Votes: <strong id="total-count">0</strong></p>
+        
+        <button class="yes" onclick="addVote('Support')">✅ Support</button>
+        <button class="no" onclick="addVote('Not Support')">❌ Not Support</button>
+
+        <div class="stats">
+            <p id="activity">Waiting for the first vote...</p>
+            <p>Last person voted: <span id="last-person">Never</span></p>
+        </div>
+    </div>
+
+    <script>
+        // For a 100% free site without a database, we use 'localStorage'
+        // This remembers votes on your own computer/phone for now!
+        let count = localStorage.getItem('voteCount') || 0;
+        
+        function updateDisplay() {
+            document.getElementById('total-count').innerText = count;
+        }
+
+        function addVote(type) {
+            count++;
+            localStorage.setItem('voteCount', count);
+            updateDisplay();
+            
+            const now = new Date();
+            document.getElementById('last-person').innerText = now.toLocaleTimeString();
+            document.getElementById('activity').innerText = "Someone just voted " + type + "!";
+        }
+
+        updateDisplay();
+    </script>
+</body>
+</html>
